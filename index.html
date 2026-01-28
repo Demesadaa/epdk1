@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Server Availability Report</title>
+        <link rel="stylesheet" href="style.css" />
+    </head>
+    <body>
+        <header class="main-header">
+            <div class="container header-content">
+                <div>
+                    <p class="eyebrow">Report</p>
+                    <h1>System Availability Report</h1>
+                    <p class="subtitle">
+                        Real-time overview of virtual machines and services
+                    </p>
+                </div>
+                <div class="status-card">
+                    <p class="status-label">Task Status</p>
+                    <p class="status-value">Completed</p>
+                    <p class="status-meta" id="lastUpdated">Last updated: --</p>
+                </div>
+            </div>
+        </header>
+
+        <main class="container">
+            <section class="controls" aria-label="Report controls">
+                <div class="control-group">
+                    <label for="statusFilter" class="control-label"
+                        >Filter by status</label
+                    >
+                    <select id="statusFilter" class="form-select">
+                        <option value="all">All servers</option>
+                        <option value="online">Online</option>
+                        <option value="offline">Offline</option>
+                        <option value="maintenance">Maintenance</option>
+                    </select>
+                </div>
+                <div class="control-group">
+                    <label for="nameSearch" class="control-label"
+                        >Search by name or IP</label
+                    >
+                    <input
+                        id="nameSearch"
+                        class="form-input"
+                        type="search"
+                        placeholder="Search Auth-Service, 192.168.1.10..."
+                    />
+                </div>
+                <button id="refreshBtn" class="btn-primary">
+                    Refresh report
+                </button>
+            </section>
+
+            <section class="report" aria-label="Server availability report">
+                <table class="report-table">
+                    <caption>
+                        Daily availability snapshot
+                    </caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Server ID</th>
+                            <th scope="col">Name</th>
+                            <th scope="col">IP Address</th>
+                            <th scope="col">Status</th>
+                            <th scope="col">Uptime</th>
+                            <th scope="col">SLA</th>
+                        </tr>
+                    </thead>
+                    <tbody id="reportData">
+                        <tr class="status-online" data-name="Auth-Service">
+                            <td data-label="Server ID">VM-001</td>
+                            <td data-label="Name">Auth-Service</td>
+                            <td data-label="IP Address">192.168.1.10</td>
+                            <td data-label="Status">
+                                <span class="badge">Online</span>
+                            </td>
+                            <td data-label="Uptime">14 days</td>
+                            <td data-label="SLA">99.98%</td>
+                        </tr>
+                        <tr class="status-offline" data-name="Database-Main">
+                            <td data-label="Server ID">VM-002</td>
+                            <td data-label="Name">Database-Main</td>
+                            <td data-label="IP Address">192.168.1.11</td>
+                            <td data-label="Status">
+                                <span class="badge">Offline</span>
+                            </td>
+                            <td data-label="Uptime">0 mins</td>
+                            <td data-label="SLA">95.41%</td>
+                        </tr>
+                        <tr class="status-maintenance" data-name="Cache-Cluster">
+                            <td data-label="Server ID">VM-003</td>
+                            <td data-label="Name">Cache-Cluster</td>
+                            <td data-label="IP Address">192.168.1.12</td>
+                            <td data-label="Status">
+                                <span class="badge">Maintenance</span>
+                            </td>
+                            <td data-label="Uptime">2 hours</td>
+                            <td data-label="SLA">98.22%</td>
+                        </tr>
+                        <tr class="status-online" data-name="Api-Gateway">
+                            <td data-label="Server ID">VM-004</td>
+                            <td data-label="Name">Api-Gateway</td>
+                            <td data-label="IP Address">192.168.1.13</td>
+                            <td data-label="Status">
+                                <span class="badge">Online</span>
+                            </td>
+                            <td data-label="Uptime">32 days</td>
+                            <td data-label="SLA">99.99%</td>
+                        </tr>
+                        <tr class="status-offline" data-name="Analytics-Worker">
+                            <td data-label="Server ID">VM-005</td>
+                            <td data-label="Name">Analytics-Worker</td>
+                            <td data-label="IP Address">192.168.1.14</td>
+                            <td data-label="Status">
+                                <span class="badge">Offline</span>
+                            </td>
+                            <td data-label="Uptime">0 mins</td>
+                            <td data-label="SLA">93.65%</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p class="table-footnote">
+                    Status is refreshed manually and is shown in local time.
+                </p>
+            </section>
+        </main>
+
+        <footer class="main-footer">
+            <div class="container footer-content">
+                <p>Prepared by Infrastructure Operations</p>
+                <p>Last audit: <span id="auditDate">--</span></p>
+            </div>
+        </footer>
+
+        <script src="script.js"></script>
+    </body>
+</html>
